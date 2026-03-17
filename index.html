@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Symulator wytrzezwienia</title>
+</head>
+<body>
+
+<h2>Sprawdź promile</h2>
+
+<input type="number" id="promile" step="0.01" placeholder="Wpisz promile">
+<button onclick="sprawdz()">Sprawdź</button>
+
+<div id="wynik"></div>
+
+<script>
+function sprawdz() {
+  let aktualnePromile = parseFloat(document.getElementById("promile").value);
+  let godziny = 0;
+
+ 
+  if (aktualnePromile < 0.02) {
+    document.getElementById("wynik").innerHTML = "Mniej niż 0.02‰ – da się złapać<br>";
+  } else {
+    document.getElementById("wynik").innerHTML = "Więcej niż 0.02‰ – nie da się złapać<br>";
+  }
+
+ 
+  while (aktualnePromile > 0.02) {
+    aktualnePromile = aktualnePromile - 0.15;
+    godziny++;
+  }
+
+ 
+  document.getElementById("wynik").innerHTML += 
+    "Wytrzeźwiejesz za około: " + godziny + " godzin";
+}
+</script>
+
+</body>
+</html>
